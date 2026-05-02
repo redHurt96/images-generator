@@ -15,9 +15,10 @@ class S3Storage:
     def __init__(self, settings: Settings):
         self._settings = settings
         self._session = aioboto3.Session()
+        presign_endpoint = settings.s3_public_endpoint_url or settings.s3_endpoint_url
         self._presign_client = boto3.client(
             "s3",
-            endpoint_url=settings.s3_endpoint_url,
+            endpoint_url=presign_endpoint,
             region_name=settings.s3_region,
             aws_access_key_id=settings.s3_access_key_id,
             aws_secret_access_key=settings.s3_secret_access_key,

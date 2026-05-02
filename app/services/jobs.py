@@ -156,9 +156,9 @@ class JobService:
         self, workflow: dict[str, Any], job_id: uuid.UUID, save_node: str | None
     ) -> dict[str, Any]:
         s = self._storage.settings
-        return {
-            "workflow": workflow,
-            "s3": {
+        payload: dict[str, Any] = {"workflow": workflow, "save_image_node": save_node}
+        if s.s3_use_direct_upload:
+            payload["s3"] = {
                 "bucket": s.s3_bucket,
                 "endpoint_url": s.s3_endpoint_url,
                 "access_key_id": s.s3_access_key_id,
@@ -166,9 +166,8 @@ class JobService:
                 "region": s.s3_region,
                 "prefix": f"generated/{job_id}/",
                 "force_path_style": s.s3_force_path_style,
-            },
-            "save_image_node": save_node,
-        }
+            }
+        return payload
 
     async def get(self, job_id: uuid.UUID) -> Job | None:
         return await self._session.scalar(select(Job).where(Job.id == job_id))

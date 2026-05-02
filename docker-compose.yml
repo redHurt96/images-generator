@@ -57,6 +57,25 @@ services:
         echo 'minio bucket ready'
       "
 
+  runpod-stub:
+    profiles: ["stub"]
+    image: python:3.12-slim
+    working_dir: /app
+    volumes:
+      - ./tests:/app/tests:ro
+    environment:
+      STUB_PORT: "7000"
+      RUNPOD_ENDPOINT_ID: stub
+      S3_BUCKET: images
+      S3_PUBLIC_URL: http://localhost:9000
+      STUB_FIXTURE_KEY: fixtures/sample.png
+    command: ["sh", "-c", "pip install --quiet --no-cache-dir aiohttp==3.11.10 && python -m tests.runpod_stub"]
+    ports:
+      - "7000:7000"
+    depends_on:
+      minio-init:
+        condition: service_completed_successfully
+
 volumes:
   pg-data:
   minio-data:
