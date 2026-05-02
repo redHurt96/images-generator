@@ -1,0 +1,19 @@
+{
+  "param_map": {
+    "prompt":     {"node": "6",  "field": "text"},
+    "seed":       {"node": "25", "field": "noise_seed"},
+    "width":      {"node": "27", "field": "width"},
+    "height":     {"node": "27", "field": "height"},
+    "batch_size": {"node": "27", "field": "batch_size"},
+    "steps":      {"node": "17", "field": "steps"},
+    "cfg":        {"node": "26", "field": "guidance"}
+  },
+  "save_image_node": "9",
+  "defaults": {
+    "steps": 20,
+    "cfg": 3.5,
+    "width": 1024,
+    "height": 1024,
+    "batch_size": 1
+  }
+}

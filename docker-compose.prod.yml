@@ -1,0 +1,24 @@
+# Production override: drops MinIO (use AWS or external S3),
+# externalizes secrets via env, sets restart policy and pinned image.
+# Usage: docker compose -f docker-compose.yml -f docker-compose.prod.yml up -d
+services:
+  api:
+    image: images-generator:${IMAGE_TAG:-latest}
+    restart: always
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      LOG_LEVEL: INFO
+    ports:
+      - "127.0.0.1:8000:8000"
+
+  postgres:
+    restart: always
+    ports: !reset []
+
+  minio:
+    profiles: ["disabled"]
+
+  minio-init:
+    profiles: ["disabled"]
